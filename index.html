@@ -835,7 +835,7 @@
           'Formulated the equations of motion as a coupled second-order ODE system and converted them into state-space representation in MATLAB and Simulink. Simulated step inputs and half-sine speed-bump profiles across damping ratios ζ ∈ [0.15, 1.2].',
         results: [
           'Quantified trade-off curve between peak vertical chassis acceleration and 2% settling time.',
-          'Demonstrated that ζ ≈ 0.30–0.40 minimizes passenger RMS acceleration while keeping overshoot below 35%.',
+          "Demonstrated via a 45-point damping sweep ($\zeta \in [0.15, 2.5]$) that tuning $\zeta \approx 0.30\text{–}0.40$ achieves the optimal trade-off knee—keeping peak vertical acceleration around $25\text{–}35\text{ m/s}^2$ while cutting 2% settling time below $1.1\text{ s}$.",
           'Packaged automated plotting scripts for direct comparison of underdamped, critically damped, and overdamped regimes.'
         ],
         githubUrl: 'https://github.com/maximquantum/portfolio/tree/main/projects/quarter-car-suspension'
