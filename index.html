@@ -825,18 +825,18 @@
       suspension: {
         code: 'PRJ-01',
         tag: 'Simulation & MATLAB',
-        title: 'Quarter-Car Suspension Dynamics Simulator',
-        tools: ['MATLAB', 'Simulink', 'ODE45', 'State-Space Modeling'],
+        title: 'Quarter-Car Suspension Simulator',
+        tools: ['MATLAB', 'Simulink', 'ODE Modeling', 'Parameter Sweep'],
         problem:
           'Vehicle suspension design requires balancing two competing objectives: isolating the sprung chassis mass from road surface disturbances (ride comfort) while rapidly attenuating oscillations to maintain tire-road contact (handling and settling time).',
         equation:
-          'm_s·ẍ_s + c_s(ẋ_s - ẋ_u) + k_s(x_s - x_u) = 0   |   ζ = c / (2·√(k·m))',
+          'm·ẍ + c·ẋ + k·x = k·y(t) + c·ẏ(t)   |   ζ = c / (2·√(k·m))',
         approach:
-          'Formulated the equations of motion as a coupled second-order ODE system and converted them into state-space representation in MATLAB and Simulink. Simulated step inputs and half-sine speed-bump profiles across damping ratios ζ ∈ [0.15, 1.2].',
+          'Modeled the 1-DOF second-order equation of motion as a continuous integrator-chain block diagram in Simulink with a custom MATLAB Function block generating a half-sine speed-bump excitation (H = 0.1 m, Tb = 0.1 s). Automated batch simulations from MATLAB across 45 damping ratios (ζ ∈ [0.15, 2.5]), logging displacement and vertical acceleration via To Workspace blocks.',
         results: [
-          'Quantified trade-off curve between peak vertical chassis acceleration and 2% settling time.',
-          "Demonstrated via a 45-point damping sweep ($\zeta \in [0.15, 2.5]$) that tuning $\zeta \approx 0.30\text{–}0.40$ achieves the optimal trade-off knee—keeping peak vertical acceleration around $25\text{–}35\text{ m/s}^2$ while cutting 2% settling time below $1.1\text{ s}$.",
-          'Packaged automated plotting scripts for direct comparison of underdamped, critically damped, and overdamped regimes.'
+          'Quantified the Pareto trade-off curve between ride discomfort (peak vertical chassis acceleration) and stability (2% settling time) across 45 damping configurations.',
+          'Demonstrated via a 45-point damping sweep (ζ ∈ [0.15, 2.5]) that tuning ζ ≈ 0.30–0.40 achieves the optimal design knee—keeping peak vertical acceleration around 25–35 m/s² while cutting 2% settling time below 1.1 s.',
+          'Built automated MATLAB post-processing scripts to compare underdamped (ζ = 0.25), critically damped (ζ = 1.0), and overdamped (ζ = 2.0) time responses and export 300 DPI figures.'
         ],
         githubUrl: 'https://github.com/maximquantum/portfolio/tree/main/projects/quarter-car-suspension'
       },
