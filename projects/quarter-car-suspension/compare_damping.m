@@ -23,7 +23,7 @@ hold on; grid on;
 % 2. Plot curves with thicker line widths
 for i = 1:length(zetas)
     c = zetas(i) * c_crit;
-    out = sim('epj_Nov26_sim');
+    out = sim('quarter_car_sim');
     plot(out.x_out.Time, out.x_out.Data, ...
         'LineWidth', 2.2, ...
         'DisplayName', labels{i});
