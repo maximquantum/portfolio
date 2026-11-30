@@ -1,0 +1,1 @@
+Matlab calculations and Simulab simulation of different damping ratios for a quarter-car suspension hitting a speed bump. Analysing the spring-damper trade-offs between ride comfort and settling time.
